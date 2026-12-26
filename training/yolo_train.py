@@ -44,7 +44,7 @@ if __name__ == "__main__":
     model.train(
         data=str(yaml_path),
         epochs=100,
-        imgsz=640,
+        imgsz=800,
         batch=16,
         patience=15,
         device='0',  # Use GPU if available
