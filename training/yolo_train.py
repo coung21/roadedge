@@ -17,7 +17,7 @@ if __name__ == "__main__":
         data_config = {
             'path': str(dataset_path / "RDD_SPLIT"),
             'train': 'train/images',
-            'val': 'valid/images',
+            'val': 'val/images',
             'test': 'test/images',
             'nc': 5,
             'names': {
