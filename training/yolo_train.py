@@ -9,10 +9,11 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    yaml_path = Path(args.data_path) / "data.yaml"
+    dataset_path = Path(args.data_path).resolve()
+    yaml_path = dataset_path / "data.yaml"
+    
     if not yaml_path.exists():
 
-        dataset_path = Path(args.data_path).resolve()
 
         data_config = {
             'path': str(dataset_path / "RDD_SPLIT"),
@@ -30,10 +31,10 @@ if __name__ == "__main__":
         }
 
         # Save the data.yaml file
-        with open(dataset_path / "data.yaml", 'w') as f:
+        with open(yaml_path, 'w') as f:
             yaml.dump(data_config, f, sort_keys=False, allow_unicode=True)
 
-        print(f"data.yaml file created at {dataset_path / 'data.yaml'}")
+        print(f"data.yaml file created at {yaml_path}")
 
     # Initialize the YOLO model
 
@@ -41,7 +42,7 @@ if __name__ == "__main__":
 
     # Train the model
     model.train(
-        data=str(Path(args.data_path) / "data.yaml"),
+        data=str(yaml_path),
         epochs=50,
         imgsz=640,
         batch=16,
