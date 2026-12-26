@@ -43,12 +43,12 @@ if __name__ == "__main__":
     # Train the model
     model.train(
         data=str(yaml_path),
-        epochs=50,
-        imgsz=640,
+        epochs=100,
+        imgsz=800,
         batch=16,
         device='0',  # Use GPU if available
         project='runs/train',
-        name='roadedge-yolo26s',
+        name='roadedge-yolo26m',
         exist_ok=True
     )
 
