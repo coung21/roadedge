@@ -9,12 +9,13 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    if not Path(args.data_path) / "data.yaml":
+    yaml_path = Path(args.data_path) / "data.yaml"
+    if not yaml_path.exists():
 
         dataset_path = Path(args.data_path).resolve()
 
         data_config = {
-            'path': str(dataset_path),
+            'path': str(dataset_path / "RDD_SPLIT"),
             'train': 'train/images',
             'val': 'valid/images',
             'test': 'test/images',
