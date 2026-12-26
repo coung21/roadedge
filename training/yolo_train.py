@@ -38,14 +38,14 @@ if __name__ == "__main__":
 
     # Initialize the YOLO model
 
-    model = YOLO("yolo26m.pt")  # Load a pretrained YOLO model
+    model = YOLO("yolo26s.pt")  # Load a pretrained YOLO model
 
     # Train the model
     model.train(
         data=str(yaml_path),
         epochs=100,
         imgsz=800,
-        batch=12,
+        batch=32,
         patience=15,
         device='0',  # Use GPU if available
         project='runs/train',
